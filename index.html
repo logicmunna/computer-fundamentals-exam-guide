@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals - Exam Guide</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--mute:#5b6478;--brand:#4338ca;--brand2:#e0e7ff;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--line:#e2e5ee;--key:#fff7d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#312e81,#4338ca);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:5}
+nav a{font-size:.82rem;text-decoration:none;color:var(--brand);background:var(--brand2);padding:5px 10px;border-radius:99px;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+h2{margin:0 0 12px;color:var(--brand);font-size:1.3rem;border-bottom:2px solid var(--brand2);padding-bottom:6px}
+h3{margin:18px 0 6px;font-size:1.05rem}
+.qa{padding:10px 12px;margin:8px 0;border-left:4px solid var(--brand);background:#fafbff;border-radius:6px;page-break-inside:avoid}
+.q{font-weight:700}
+.a{margin-top:3px}
+.a ul{margin:4px 0 4px 18px;padding:0}
+.star{color:#d97706;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--brand2)}
+.key{background:var(--key);border:1px solid #f1dc8a;padding:10px 12px;border-radius:8px;margin:10px 0}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:.82rem}
+.mcq{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;page-break-inside:avoid}
+.mcq .t{font-weight:700;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;margin:4px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:inherit}
+.opt:hover{background:var(--brand2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.ans{display:none;font-size:.9rem;color:var(--ok);font-weight:700;margin-top:4px}
+.showall .ans{display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button.b{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+#score{font-weight:700}
+.tips li{margin:4px 0}
+@media print{
+ body{background:#fff}nav,.bar,header p{display:none}
+ section{border:none;padding:0;margin:10px 0}
+ header{background:#fff;color:#000;padding:4px}
+ .opt{border:none;padding:1px 0}
+ .ans{display:block!important}
+ .qa{background:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Computer Fundamentals - Exam Guide</h1>
+ <p>Short questions + MCQs + quick revision (based on your 7 guideline slides)</p>
+</header>
+<nav>
+ <a href="#tips">Exam Tips</a><a href="#hw">Hardware &amp; Software</a><a href="#in">Input</a><a href="#out">Output</a><a href="#mem">Memory</a><a href="#sec">Security</a><a href="#cry">Cryptography</a><a href="#ds">Digital Signature</a><a href="#cheat">Cheat Sheet</a><a href="#mcq">MCQ Practice</a>
+</nav>
+<main>
+
+<section id="tips">
+<h2>How to use this in 1 night</h2>
+<ul class="tips">
+ <li><b>Step 1 (60 min):</b> Read the Cheat Sheet at the bottom first, then chapters 1 to 4 (the longest chapters).</li>
+ <li><b>Step 2 (40 min):</b> Read Security, Cryptography and Digital Signature (short but heavily tested as short questions).</li>
+ <li><b>Step 3 (40 min):</b> Do the MCQ Practice. Click an option to check it. Redo the ones you got wrong.</li>
+ <li><b>In the exam:</b> MCQs first (quick marks), then short questions. For "differentiate" questions, always write a table. For "list" questions, write points with one-line explanations.</li>
+ <li><span class="star">★</span> marks the questions most likely to appear (repeated in several slides or classic textbook questions).</li>
+</ul>
+</section>
+
+<div id="content"></div>
+
+<section id="cheat">
+<h2>Cheat Sheet (last 15 minutes before exam)</h2>
+
+<h3>Numbers and counts to memorize</h3>
+<table>
+<tr><th>Topic</th><th>Answer</th></tr>
+<tr><td>Basic elements of a computer</td><td>3: Input Device, CPU, Output Device</td></tr>
+<tr><td>Elements of CPU</td><td>3: ALU, Control Unit, Memory</td></tr>
+<tr><td>Working steps of a computer</td><td>3: Input, Process, Store/Output</td></tr>
+<tr><td>Types of memory (main)</td><td>2: Primary, Secondary</td></tr>
+<tr><td>Types of software</td><td>2: System, Application</td></tr>
+<tr><td>Types of OS (by interface)</td><td>2: GUI, CUI</td></tr>
+<tr><td>Forms of output</td><td>2: Hard copy, Soft copy</td></tr>
+<tr><td>Printer classification</td><td>By capability (3): character, line, page. By technology (2): impact, non-impact</td></tr>
+<tr><td>Memory by storage method</td><td>3: Semiconductor, Magnetic, Optical</td></tr>
+<tr><td>Ways to scramble information</td><td>2: Substitution, Transposition</td></tr>
+<tr><td>Security needs of cryptography</td><td>4: Confidentiality, Integrity, Authentication, Non-repudiation</td></tr>
+<tr><td>Basic components of cryptography</td><td>3: Message, Key, Algorithm</td></tr>
+<tr><td>Algorithms / Keys in cryptography</td><td>2 algorithms (encrypt, decrypt), 2 keys (encryption, decryption)</td></tr>
+<tr><td>Services of digital signature</td><td>3: Authentication, Integrity, Non-repudiation</td></tr>
+<tr><td>CIA triad / DAD triad</td><td>Confidentiality, Integrity, Availability / Disclosure, Alteration, Denial</td></tr>
+<tr><td>Digital signature proposed by / year</td><td>Whitfield Diffie, 1976 (Stanford)</td></tr>
+</table>
+
+<h3>Memory units</h3>
+<div class="key">1 Nibble = 4 bits &nbsp;|&nbsp; 1 Byte = 8 bits &nbsp;|&nbsp; 1 KB = 1024 B &nbsp;|&nbsp; 1 MB = 1024 KB &nbsp;|&nbsp; 1 GB = 1024 MB &nbsp;|&nbsp; 1 TB = 1024 GB &nbsp;|&nbsp; 1 PB = 1024 TB &nbsp;|&nbsp; 1 EB = 1024 PB</div>
+
+<h3>Abbreviations</h3>
+<table>
+<tr><th>Short</th><th>Full form</th></tr>
+<tr><td>STT / TTS</td><td>Speech to Text / Text to Speech</td></tr>
+<tr><td>MICR</td><td>Magnetic Ink Character Recognition</td></tr>
+<tr><td>OMR</td><td>Optical Mark Reader</td></tr>
+<tr><td>OCR</td><td>Optical Character Recognition</td></tr>
+<tr><td>ASCII</td><td>American Standard Code for Information Interchange</td></tr>
+<tr><td>RAM / ROM</td><td>Random Access Memory / Read Only Memory</td></tr>
+<tr><td>SAM</td><td>Sequential Access Memory</td></tr>
+<tr><td>ALU</td><td>Arithmetic and Logic Unit</td></tr>
+<tr><td>CPU</td><td>Central Processing Unit</td></tr>
+<tr><td>CRT / LCD</td><td>Cathode Ray Tube / Liquid Crystal Display</td></tr>
+<tr><td>dpi / ppm / cps</td><td>dots per inch / pages per minute / characters per second</td></tr>
+<tr><td>GUI / CUI</td><td>Graphical User Interface / Command User Interface</td></tr>
+<tr><td>DES / AES</td><td>Data Encryption Standard / Advanced Encryption Standard</td></tr>
+<tr><td>RSA</td><td>Rivest-Shamir-Adleman (asymmetric algorithm)</td></tr>
+<tr><td>CIA / DAD</td><td>Confidentiality-Integrity-Availability / Disclosure-Alteration-Denial</td></tr>
+<tr><td>DoS</td><td>Denial of Service</td></tr>
+<tr><td>EK / DK</td><td>Encryption Key / Decryption Key</td></tr>
+</table>
+
+<h3>Quick matching: "Which one?"</h3>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Primary input device</td><td>Keyboard</td></tr>
+<tr><td>Primary output device</td><td>Monitor</td></tr>
+<tr><td>Printer quality measured by</td><td>dpi</td></tr>
+<tr><td>Printer speed measured by</td><td>ppm (dot matrix: cps)</td></tr>
+<tr><td>Transient output</td><td>Soft copy</td></tr>
+<tr><td>Memory directly connected to CPU</td><td>Primary memory</td></tr>
+<tr><td>Fastest memory kind</td><td>Register, Cache, RAM (primary)</td></tr>
+<tr><td>Volatile examples</td><td>RAM, Cache, Register</td></tr>
+<tr><td>Sequential access example</td><td>Magnetic tape</td></tr>
+<tr><td>Faster crypto type</td><td>Symmetric</td></tr>
+<tr><td>Supports digital signature and non-repudiation</td><td>Asymmetric</td></tr>
+<tr><td>Key that must be shared / kept secret</td><td>Public key / Private key</td></tr>
+<tr><td>No key exchange needed</td><td>Three Pass Protocol</td></tr>
+</table>
+</section>
+
+<section id="mcq">
+<h2>MCQ Practice (<span id="count"></span> questions)</h2>
+<div class="bar">
+ <button class="b" onclick="document.getElementById('mcq').classList.toggle('showall')">Show / Hide all answers</button>
+ <button class="b" onclick="resetQuiz()">Reset</button>
+ <span id="score"></span>
+</div>
+<div id="mcqbox"></div>
+</section>
+
+</main>
+
+<script>
+/* ---------- SHORT QUESTIONS ---------- */
+const chapters = [
+{id:"hw", title:"1. Computer Hardware &amp; Software Fundamentals", items:[
+ ["Define computer. ★","The word 'computer' comes from the Greek word 'compute', meaning to calculate. A computer is a multitasking electronic device that can perform many tasks within a single moment."],
+ ["State the working principle of a computer. ★","<ul><li>Accepts data and instructions from the input device (or from software stored in memory).</li><li>Processes the data according to the given instructions.</li><li>Stores the result in memory or displays it on an output device such as a monitor or printer.</li></ul>"],
+ ["For what purposes should we use a computer?","When the task is tremendous, very complex, needs repetition, uses the same data repeatedly, or needs more accuracy."],
+ ["Application of computers in manufacturing.","Computers direct production, guide machine tools, control quality, design parts and monitor inventories."],
+ ["How many basic elements does a computer have? ★","3: Input Device, Central Processing Unit (CPU), Output Device."],
+ ["How many elements does the CPU have? ★","3: Arithmetic and Logic Unit (ALU), Control Unit, Memory."],
+ ["Draw the functional block diagram of a computer. ★","<pre>From Operator -> [ Input Device ] -> [ CPU:  ALU  &lt;-&gt;  MEMORY  &lt;-&gt;  Control Unit ] -> [ Output Device ] -> To Operator\n\nSolid lines (red)   = flow of information\nDashed lines (blue) = flow of timing and control signals\n(Control Unit sends control signals to Input, Memory, ALU and Output)</pre>"],
+ ["List the functions of an input device.","Accepts data in human-understandable form, converts it to computer-acceptable form, supplies it to the memory unit or CPU registers."],
+ ["List the functions of an output device.","Accepts coded results from the computer, converts them to human-acceptable form, supplies them to the user."],
+ ["List the functions of the CPU.","Accepts data and instructions, processes data according to instructions, stores results or sends them to output, controls the flow of data throughout the system, and controls and coordinates all other units."],
+ ["Define hardware with examples. ★","All physical components of a computer system. Examples: keyboard, mouse, CD, hard disk, motherboard, RAM, ROM, monitor."],
+ ["Types of hardware.","Input device, CPU, Output device."],
+ ["Define software with examples. ★","Organized sets of instructions that tell the hardware what to do. A finite set of instructions to solve a problem is a program; a group of programs is software. Examples: Windows, Linux, MS Word, MS Excel, Photoshop, Firefox."],
+ ["Types of software. ★","<ul><li><b>System software:</b> e.g. operating system.</li><li><b>Application software:</b> e.g. MS Word.</li></ul>"],
+ ["Differentiate between hardware and software. ★","<table><tr><th>Criteria</th><th>Hardware</th><th>Software</th></tr><tr><td>Definition</td><td>Physical parts</td><td>Set of instructions</td></tr><tr><td>Can be touched?</td><td>Yes</td><td>No</td></tr><tr><td>Visible?</td><td>Yes</td><td>May or may not be</td></tr><tr><td>Has weight?</td><td>Yes</td><td>No</td></tr><tr><td>New one called</td><td>Upgrading</td><td>Updating</td></tr><tr><td>Transferred electronically?</td><td>No</td><td>Yes</td></tr><tr><td>Affected by virus?</td><td>No</td><td>Yes</td></tr><tr><td>Example</td><td>RAM, Monitor</td><td>Windows, Excel</td></tr></table>"],
+ ["Define electrical device and electronic device. ★","<ul><li><b>Electrical:</b> uses electricity to transmit and manipulate power (light, heat, motion). Examples: bulb, fan, motor.</li><li><b>Electronic:</b> uses electricity to transmit and manipulate information (can make decisions). Examples: computer, calculator, toaster.</li></ul>"],
+ ["Types of operating systems.","<ul><li><b>GUI:</b> Windows, Mac OS.</li><li><b>CUI:</b> DOS, UNIX.</li></ul>"],
+ ["Types of system software.","Operating system (Windows, Mac OS, Android) and Utility software (antivirus, registry cleaner, disk backup, disk defragmenter)."],
+ ["Types of application software with examples.","<table><tr><th>Class</th><th>Example</th></tr><tr><td>Word processing</td><td>MS Word, WordPerfect, WordStar, LaTeX</td></tr><tr><td>Spreadsheet</td><td>MS Excel, Lotus 1-2-3</td></tr><tr><td>Database</td><td>MS Access, Oracle, FoxPro</td></tr><tr><td>Presentation</td><td>MS PowerPoint</td></tr><tr><td>Graphics</td><td>Photoshop, MS Paint, Illustrator</td></tr><tr><td>Browsing</td><td>Internet Explorer, Netscape, Opera</td></tr><tr><td>E-mail</td><td>Eudora, Outlook Express, Pegasus Mail</td></tr></table>"],
+ ["Primary and secondary memory (short).","Primary: directly connected to CPU (RAM, ROM, Cache, Register). Secondary: not directly connected (Hard disk, Floppy, CD, DVD, Tape, Pen drive)."]
+]},
+{id:"in", title:"2. Input Fundamentals", items:[
+ ["Define input device. ★","A peripheral device used to enter data and instructions into a computer for processing. It provides a means for users to interact with the computer. Most common: keyboard and mouse."],
+ ["What type of interface is an input device?","A man-to-machine interface: it receives data and instructions from the user and gives them to the CPU."],
+ ["Which is the primary input device?","Keyboard."],
+ ["In which format does an input device accept, convert and supply data?","Accepts in human-understandable format, converts to computer-acceptable form, supplies in machine-understandable format."],
+ ["List functions of an input device. ★","Accept data and instructions from outside world, convert them to computer-acceptable form, supply them to memory or CPU register for processing."],
+ ["Give examples of input devices.","Keyboard, mouse, trackball, trackpad, joystick, microphone, web camera, punch card, scanner, OMR, barcode reader."],
+ ["Categories of input devices by function. ★","<table><tr><th>Category</th><th>Examples</th></tr><tr><td>Direct-entry</td><td>Keyboard</td></tr><tr><td>Pointing</td><td>Mouse, trackball, trackpad, joystick, light pen</td></tr><tr><td>Scanning (imaging)</td><td>OMR, OCR, barcode reader</td></tr><tr><td>Audio</td><td>Microphone</td></tr><tr><td>Video</td><td>Web camera</td></tr></table>"],
+ ["Categories of input devices by purpose.","<ul><li><b>General purpose:</b> keyboard, mouse.</li><li><b>Special purpose:</b> web camera, OMR, barcode reader.</li></ul>"],
+ ["Full forms. ★","STT = Speech to Text; TTS = Text to Speech; MICR = Magnetic Ink Character Recognition; OMR = Optical Mark Reader; OCR = Optical Character Recognition; ASCII = American Standard Code for Information Interchange."]
+]},
+{id:"out", title:"3. Output Fundamentals", items:[
+ ["Define output device. ★","A peripheral device used to send information from a computer to another device or user. Most common: monitor and printer."],
+ ["What type of interface is an output device?","A machine-to-man interface: it receives results from the processor and provides them to users."],
+ ["Which is the primary output device?","Monitor."],
+ ["List functions of an output device. ★","Accepts results in machine-readable format, converts them to human-acceptable form, supplies them to the user."],
+ ["Examples of output devices.","Monitor, printer, speaker, plotter, multimedia projector."],
+ ["Two forms of output. ★","<ul><li><b>Hard copy:</b> printed copy of output.</li><li><b>Soft copy:</b> screen-displayed (or audio) output, transient, lost when the computer is turned off.</li></ul>"],
+ ["Categories of output devices by function and purpose.","<table><tr><th>By function</th><th>Examples</th></tr><tr><td>Hard-copy</td><td>Printer, plotter</td></tr><tr><td>Soft-copy</td><td>Monitor, speaker, multimedia projector</td></tr></table><table><tr><th>By purpose</th><th>Examples</th></tr><tr><td>General purpose</td><td>Monitor, printer, speaker</td></tr><tr><td>Special purpose</td><td>Multimedia projector, plotter</td></tr></table>"],
+ ["Define I/O device with examples. ★","Devices that perform both input and output operations. Examples: modem, touch-screen, sound card, headset, LAN card, CD, DVD, hard disk."],
+ ["How are printer quality and speed measured?","Quality (resolution): dpi (dots per inch). Speed: ppm (pages per minute); dot matrix printer speed: cps (characters per second)."],
+ ["Classify printers. ★","<ul><li><b>By capability:</b> character printer (one character at a time), line printer (one line at a time), page printer (one page at a time).</li><li><b>By technology:</b> impact printers (touch paper: typewriter, line printer, dot matrix, daisy wheel) and non-impact printers (no contact: laser, ink-jet).</li></ul>"],
+ ["Differentiate between impact and non-impact printers. ★","<table><tr><th>Factor</th><th>Impact</th><th>Non-impact</th></tr><tr><td>Physical contact with paper</td><td>Yes</td><td>No</td></tr><tr><td>Noise</td><td>Yes</td><td>Almost none</td></tr><tr><td>Print quality</td><td>Not good</td><td>Improved</td></tr><tr><td>Speed (ppm)</td><td>Slower</td><td>Faster</td></tr><tr><td>Maintenance cost</td><td>Low</td><td>High</td></tr><tr><td>Initial cost</td><td>Low</td><td>High</td></tr><tr><td>Paper type</td><td>Any</td><td>Special</td></tr><tr><td>Examples</td><td>Dot-matrix, daisy-wheel</td><td>Laser, ink-jet</td></tr></table>"],
+ ["Which factors should be considered when choosing a printer?","<ul><li>Image quality / print resolution (dpi; higher dpi = better quality)</li><li>Speed (ppm)</li><li>Initial cost</li><li>Cost of operation (ink, ribbon, toner, maintenance, paper)</li></ul>"],
+ ["Merits of CRT monitor.","Bright clear picture (high resolution), low cost, wider viewing angle."],
+ ["Demerits of CRT monitor.","Big and heavy, needs more desk space, uses a lot of power (not practical for notebooks), emits more radiation, generates excessive heat."],
+ ["Merits of LCD monitor.","Small and light (portable), low power (used in notebooks), no radiation, needs less space, less heat."],
+ ["Demerits of LCD monitor.","Poorer resolution, high cost, narrow viewing angle."],
+ ["Differentiate between CRT and LCD monitors. ★","<table><tr><th>Criteria</th><th>CRT</th><th>LCD</th></tr><tr><td>Radiation</td><td>Yes</td><td>No</td></tr><tr><td>Resolution</td><td>Improved</td><td>Poor</td></tr><tr><td>Heat</td><td>Excessive</td><td>Almost none</td></tr><tr><td>Viewing angle</td><td>Wider</td><td>Narrow</td></tr><tr><td>Power consumption</td><td>High</td><td>Low</td></tr><tr><td>Size / Weight</td><td>Bigger / Greater</td><td>Smaller / Lighter</td></tr><tr><td>Cost</td><td>Less</td><td>More</td></tr><tr><td>Desk space</td><td>More</td><td>Less</td></tr><tr><td>Portability</td><td>Difficult</td><td>Easy</td></tr></table>"],
+ ["Factors for choosing a monitor.","Close look at the display, size, resolution, refresh rate, dot pitch."]
+]},
+{id:"mem", title:"4. Memory Fundamentals", items:[
+ ["Define memory. ★","A hardware device used to store data or information permanently or temporarily."],
+ ["Examples of memory devices.","RAM, ROM, register, cache memory, hard disk, floppy disk, CD, DVD, pen drive, magnetic tape."],
+ ["Functions of memory.","<ul><li>Stores data and instructions received from input device.</li><li>Supplies information to the ALU when required.</li><li>Receives partial or final results from the ALU.</li><li>Supplies final results to the output device.</li></ul>"],
+ ["Two basic types of memory; define each with examples. ★","<ul><li><b>Primary (main):</b> directly connected to CPU. RAM, ROM, Register, Cache.</li><li><b>Secondary (auxiliary):</b> not directly connected to CPU. Hard disk, Floppy, CD, DVD, Pen drive, Tape.</li></ul>"],
+ ["Units for measuring memory capacity. ★","Bit (0 or 1); Nibble = 4 bits = 1/2 byte; Byte = 8 bits; KB = 1024 B; MB = 1024 KB; GB = 1024 MB; TB = 1024 GB; PB = 1024 TB; EB = 1024 PB."],
+ ["Criteria for classifying memory.","Storage capacity; method of storing and retrieving; time to store and retrieve; connection with CPU; temporary or permanent storage; cost per bit."],
+ ["Types by storage capacity.","High-storage: hard disk, portable disk, pen drive, DVD. Low-storage: register, cache, RAM, ROM, floppy, CD."],
+ ["Types by method of storing and retrieving. ★","<ul><li><b>Semiconductor:</b> RAM, ROM, Cache, Register</li><li><b>Magnetic:</b> hard disk, floppy, tape</li><li><b>Optical:</b> CD, DVD</li></ul>"],
+ ["Types by connection with CPU.","Directly connected (primary) and via-connected (secondary)."],
+ ["Types by temporary/permanent storage. ★","<ul><li><b>Volatile:</b> data erased when power is removed. RAM, Cache, Register.</li><li><b>Non-volatile:</b> data remains. Hard disk, floppy, CD, DVD, ROM, pen drive, tape.</li></ul>"],
+ ["Types by cost per bit (as given in slide).","Low-cost: floppy, CD, DVD, tape. High-cost: hard disk, RAM, ROM, cache, register."],
+ ["Types by speed.","High-speed: register, cache, RAM, ROM. Low-speed: floppy, CD, DVD, tape."],
+ ["Types by access time (location dependent or independent).","Random Access Memory (RAM, ROM): access time independent of location. Sequential Access Memory (SAM), e.g. magnetic tape: access time depends on location."],
+ ["Differentiate between primary and secondary memory. ★","<table><tr><th>Criteria</th><th>Primary</th><th>Secondary</th></tr><tr><td>Connection to CPU</td><td>Directly</td><td>Indirectly</td></tr><tr><td>Storage</td><td>Temporary (volatile)</td><td>Permanent (non-volatile)</td></tr><tr><td>Data stored</td><td>Data CPU is currently working on</td><td>Data not currently required by CPU</td></tr><tr><td>Access time</td><td>Less</td><td>Much</td></tr><tr><td>Speed</td><td>Higher</td><td>Lower</td></tr><tr><td>Cost per bit</td><td>High</td><td>Low</td></tr><tr><td>Capacity</td><td>Limited</td><td>High</td></tr><tr><td>Example</td><td>RAM</td><td>Hard disk, CD, DVD</td></tr></table>"],
+ ["Define semiconductor memory. ★","Stores data as electrical charge or voltage. Because of high speed, small size and volatile nature, it is used as the primary internal memory. Examples: RAM, ROM, register, cache."],
+ ["Define magnetic memory.","Stores data in magnetic form. Low cost and high capacity, so used as external storage. Examples: magnetic tape, hard disk, floppy disk, magnetic core."],
+ ["Define optical memory.","Stores data in optical form using a laser beam on a specially coated disk. Relatively low cost and immune to dust. Examples: CD, DVD."],
+ ["What is RAM? Why is it volatile? ★","Random Access Memory is primary memory from which data can be read and into which data can be written. It holds data and instructions the CPU is currently working on. All data is lost when power is turned off, so it is volatile (temporary) memory."],
+ ["What is ROM? Why is it non-volatile? ★","Read Only Memory is primary memory from which data can only be read. It holds permanent data or data that rarely changes, normally programmed once at the factory. Data is not lost when power goes off, so it is non-volatile."],
+ ["Differentiate between RAM and ROM. ★","<table><tr><th>Factor</th><th>RAM</th><th>ROM</th></tr><tr><td>Read / write</td><td>Both</td><td>Read only</td></tr><tr><td>Storage</td><td>Temporary (volatile)</td><td>Permanent (non-volatile)</td></tr><tr><td>Data lost when power off?</td><td>Yes</td><td>No</td></tr><tr><td>Data stored</td><td>Data and instructions that change frequently</td><td>Information that does not change but is needed to run the system</td></tr></table>"]
+]},
+{id:"sec", title:"5. Security Basics", items:[
+ ["What is the CIA triad? ★","The core principles of information security: Confidentiality, Integrity and Availability."],
+ ["What is the DAD triad? ★","Disclosure, Alteration, Denial. It is the hackers' triad, used to defeat the security of an organization and counter the CIA triad."],
+ ["List three aspects of information security with examples. ★","<ul><li><b>Security attack:</b> any action that compromises the security of an organization's information. E.g. snooping, modification, masquerading, replaying, repudiation, denial of service.</li><li><b>Security service:</b> counters attacks using one or more mechanisms. E.g. confidentiality, integrity, authentication, availability.</li><li><b>Security mechanism:</b> detects, prevents or recovers from threats. E.g. cryptography, steganography, digital signature.</li></ul>"],
+ ["Kinds of attacks based on security goals. ★","<table><tr><th>Threatens</th><th>Examples</th></tr><tr><td>Confidentiality</td><td>Snooping, traffic analysis</td></tr><tr><td>Integrity</td><td>Modification, masquerading, replaying, repudiation</td></tr><tr><td>Availability</td><td>Denial of service (DoS)</td></tr></table>"],
+ ["Kinds of attacks based on effect on the system. ★","<ul><li><b>Passive:</b> snooping, traffic analysis (do not change data).</li><li><b>Active:</b> modification, masquerading, replaying, repudiation, denial of service.</li></ul>"]
+]},
+{id:"cry", title:"6. Overview of Cryptography", items:[
+ ["What is cryptography? ★","The art of secret writing; the study of secure communication techniques over an untrusted channel. Derived from the Greek word 'kryptos' (secret writing). A message secured by cryptography cannot be read by unwanted parties."],
+ ["In how many ways can information be scrambled?","2 ways: substitution and transposition. Cryptography can scramble information."],
+ ["Shift 'go back' one character right and left. ★","Right: <b>hp cbdl</b>. Left: <b>fn azbj</b>."],
+ ["Define encrypt and decrypt.","Encrypt: convert plaintext to ciphertext. Decrypt: convert ciphertext to plaintext."],
+ ["Algorithms, keys, components of cryptography. ★","2 algorithms (encryption, decryption); 2 keys (encryption key = sender side, decryption key = receiver side); 3 basic components: message, key, algorithm. Encryption and decryption algorithms are inverse of each other."],
+ ["Which four security needs does cryptography provide?","Confidentiality, Integrity, Authentication, Non-repudiation."],
+ ["What is a key?","A set of mathematical values, formula or process. One key encrypts, another (or the same) key decrypts."],
+ ["Two types of cryptography. Define each. ★","<ul><li><b>Symmetric-key:</b> same key for encryption and decryption (EK = DK).</li><li><b>Asymmetric-key:</b> different keys (EK is not equal to DK). Each user has 2 keys: public and private.</li></ul>"],
+ ["Which key is used for what in asymmetric cryptography?","Sender encrypts with the receiver's public key. Receiver decrypts with their own private key. Public key must be shared; private key must be kept secret."],
+ ["Examples of algorithms.","Symmetric: DES, AES. Asymmetric: RSA, Rabin cryptosystem. Protocol needing no key exchange: Three Pass Protocol."],
+ ["Differentiate symmetric-key and asymmetric-key cryptography. ★","<table><tr><th>Key point</th><th>Symmetric</th><th>Asymmetric</th></tr><tr><td>Invention</td><td>2000+ years (primitive form)</td><td>Mid 1970s</td></tr><tr><td>Number of keys</td><td>1 shared secret key</td><td>2: private and public</td></tr><tr><td>Based on</td><td>Sharing secrecy</td><td>Personal secrecy</td></tr><tr><td>Same key for both?</td><td>Yes</td><td>No</td></tr><tr><td>Key length</td><td>Shorter</td><td>Longer</td></tr><tr><td>Key distribution</td><td>Not easy</td><td>Easy (only public key distributed)</td></tr><tr><td>Digital signature</td><td>No</td><td>Yes</td></tr><tr><td>Non-repudiation</td><td>No (both have same key)</td><td>Yes</td></tr><tr><td>More secure?</td><td>No</td><td>Yes</td></tr><tr><td>Speed</td><td>Faster</td><td>Slower</td></tr></table>"]
+]},
+{id:"ds", title:"7. Digital Signature", items:[
+ ["Define digital signature. ★","A digital code attached to an electronic message that uniquely identifies the sender and provides integrity of the message."],
+ ["Who first proposed it and when?","Whitfield Diffie of Stanford University, in 1976."],
+ ["Main purpose of digital signature?","To guarantee that the sender really is who he or she claims to be."],
+ ["List the process of creating a digital signature. ★","<ol><li>Sender generates a message.</li><li>Creates a digest of the message using a cryptographic hash function.</li><li>Encrypts the digest with sender's private key. This encrypted digest is the digital signature.</li><li>Attaches the signature to the end of the message (digitally signed message).</li><li>Recipient separates message and signature.</li><li>Creates a digest of the received message using the same hash function.</li><li>Decrypts the signature with sender's public key to get the sender's digest.</li><li>Compares the two digests. Equal: message accepted. Not equal: rejected.</li></ol>"],
+ ["Draw the digital signature process.","<pre>SIGNING (Alice)                          VERIFICATION (Bob)\nMessage M -> Hash -> h                   M -> Hash -> h  ----\\\n   h + Alice's PRIVATE key -> Encrypt -> S                      Compare -> valid / not valid\nSend (M, S) ----------------------->     S + Alice's PUBLIC key -> Decrypt -> h' --/</pre>"],
+ ["How many services does a digital signature provide? ★","3: Authentication of sender, Data integrity, Non-repudiation."],
+ ["Digital signature vs traditional signature. ★","<ul><li>A conventional signature is part of the document; a digital signature and the digital document are separate files.</li><li>A traditional signature can sign many documents; a digital signature signs only one document.</li></ul>"],
+ ["Cryptography vs digital signature. ★","<ul><li>Cryptography provides confidential communication; a digital signature cannot.</li><li>Cryptography uses the receiver's public and private keys; a digital signature uses the sender's public and private keys.</li></ul>"]
+]}
+];
+
+/* ---------- RENDER SHORT QUESTIONS ---------- */
+const box = document.getElementById('content');
+chapters.forEach(ch=>{
+  const s=document.createElement('section'); s.id=ch.id;
+  let h='<h2>'+ch.title+'</h2>';
+  ch.items.forEach((it,i)=>{
+    const q=it[0].replace('★','<span class="star">★</span>');
+    h+='<div class="qa"><div class="q">Q'+(i+1)+'. '+q+'</div><div class="a">'+it[1]+'</div></div>';
+  });
+  s.innerHTML=h; box.appendChild(s);
+});
+
+/* ---------- MCQ ---------- */
+const mcqs=[
+["Computer comes from the Greek word meaning:",["To calculate","To store","To write","To print"],0],
+["Which is NOT a basic element of a computer system?",["Input device","CPU","Output device","Software"],3],
+["The CPU consists of:",["Keyboard, Mouse, Monitor","ALU, Control Unit, Memory","RAM, ROM, Disk","Input, Output, Printer"],1],
+["Solid lines in the computer block diagram represent:",["Control signals","Flow of information","Power","Timing only"],1],
+["Dashed lines in the block diagram represent:",["Flow of information","Flow of timing and control signals","Data storage","Output"],1],
+["The physical components of a computer are called:",["Software","Hardware","Firmware","Program"],1],
+["Which of the following is system software?",["MS Word","Photoshop","Operating system","MS Excel"],2],
+["Which is a utility software?",["Windows","Antivirus","MS Access","Oracle"],1],
+["DOS and UNIX are examples of:",["GUI OS","CUI OS","Application software","Hardware"],1],
+["Which is an electronic device?",["Fan","Light bulb","Motor","Calculator"],3],
+["Which is an electrical device?",["Computer","Calculator","Fan","Toaster (as per slide: electronic)"],2],
+["Installing a new version of hardware is called:",["Updating","Upgrading","Transferring","Booting"],1],
+["Which can be affected by a virus?",["Hardware","Software","Both equally","Neither"],1],
+["The primary input device is:",["Mouse","Keyboard","Scanner","Joystick"],1],
+["An input device is a ______ interface.",["Machine-to-man","Man-to-machine","Machine-to-machine","Man-to-man"],1],
+["An input device supplies data to the CPU in:",["Human-understandable format","Machine-understandable format","Printed format","Audio format"],1],
+["Mouse, trackball and joystick belong to which category?",["Direct-entry","Pointing","Scanning","Audio"],1],
+["OMR stands for:",["Optical Mark Reader","Optical Memory Reader","Online Mark Reader","Optical Mouse Reader"],0],
+["MICR stands for:",["Magnetic Ink Character Recognition","Micro Image Character Reader","Magnetic Input Code Reader","Memory Ink Code Recognition"],0],
+["STT stands for:",["Screen to Text","Speech to Text","Text to Text","Sound to Type"],1],
+["Barcode reader is what kind of input device by purpose?",["General purpose","Special purpose","Output","I/O"],1],
+["The primary output device is:",["Printer","Speaker","Monitor","Plotter"],2],
+["An output device is a ______ interface.",["Man-to-machine","Machine-to-man","Machine-to-machine","None"],1],
+["Which output is transient and lost when the computer is turned off?",["Hard copy","Soft copy","Printed copy","Plotter output"],1],
+["Which is a hard-copy output device?",["Monitor","Speaker","Printer","Projector"],2],
+["Which is an I/O device?",["Monitor","Printer","Touch-screen","Plotter"],2],
+["Printer resolution is measured in:",["ppm","dpi","cps","rpm"],1],
+["Printer speed is measured in:",["dpi","ppm","bps","Hz"],1],
+["Dot matrix printer speed is measured in:",["ppm","dpi","cps","mph"],2],
+["Which is an impact printer?",["Laser","Ink-jet","Dot-matrix","None"],2],
+["Which printer type makes almost no noise?",["Impact","Non-impact","Daisy wheel","Dot matrix"],1],
+["Which printer prints one page at a time?",["Character","Line","Page","Impact"],2],
+["Which monitor emits more radiation?",["LCD","CRT","Both same","None"],1],
+["Which monitor has a narrow viewing angle (per slide)?",["CRT","LCD","Both","None"],1],
+["Which monitor is lighter and consumes less power?",["CRT","LCD","Both same","None"],1],
+["Memory directly connected to the CPU is:",["Secondary","Primary","Auxiliary","External"],1],
+["Which is secondary memory?",["RAM","ROM","Cache","Hard disk"],3],
+["Which is volatile memory?",["ROM","Hard disk","RAM","DVD"],2],
+["Which is non-volatile memory?",["RAM","Cache","Register","ROM"],3],
+["1 Byte equals:",["4 bits","8 bits","16 bits","1024 bits"],1],
+["1 Nibble equals:",["2 bits","4 bits","8 bits","1 byte"],1],
+["1 GB equals:",["1000 MB","1024 MB","1024 KB","1024 TB"],1],
+["1 PB equals:",["1024 TB","1024 GB","1024 EB","1000 TB"],0],
+["Magnetic tape is an example of:",["Random access memory","Sequential access memory","Semiconductor memory","Optical memory"],1],
+["CD and DVD are examples of:",["Magnetic memory","Optical memory","Semiconductor memory","Volatile memory"],1],
+["Which memory uses a laser beam to read and write?",["Magnetic","Optical","Semiconductor","Cache"],1],
+["Which stores data as electrical charge or voltage?",["Semiconductor memory","Magnetic memory","Optical memory","Tape"],0],
+["Which is true about RAM?",["Read only","Volatile","Non-volatile","Factory programmed once"],1],
+["Which memory is usually programmed once at the factory?",["RAM","ROM","Cache","Hard disk"],1],
+["CIA triad stands for:",["Confidentiality, Integrity, Availability","Control, Integrity, Access","Confidentiality, Information, Authentication","Cipher, Integrity, Availability"],0],
+["DAD triad stands for:",["Data, Access, Denial","Disclosure, Alteration, Denial","Disclosure, Authentication, Denial","Denial, Access, Decrypt"],1],
+["Snooping is an attack on:",["Confidentiality","Integrity","Availability","Non-repudiation"],0],
+["Denial of service threatens:",["Confidentiality","Integrity","Availability","Authentication"],2],
+["Which is a passive attack?",["Modification","Masquerading","Traffic analysis","Replaying"],2],
+["Which is an active attack?",["Snooping","Traffic analysis","Replaying","None"],2],
+["Cryptography, steganography and digital signature are examples of security:",["Attacks","Services","Mechanisms","Goals"],2],
+["Cryptography is derived from the word:",["Latin 'crypto'","Greek 'kryptos'","Arabic 'kitab'","French 'crypte'"],1],
+["Ways to scramble information in cryptography:",["Substitution and transposition","Addition and subtraction","Hashing and signing","Copy and paste"],0],
+["'go back' shifted one character right gives:",["fn azbj","hp cbdl","hp azbj","fn cbdl"],1],
+["'go back' shifted one character left gives:",["fn azbj","hp cbdl","fn cbdl","gp azbj"],0],
+["Which key is called the sender-side key?",["Decryption key","Encryption key","Private key only","Public key only"],1],
+["Number of basic components of cryptography:",["2","3","4","5"],1],
+["In symmetric-key cryptography:",["EK is not equal to DK","EK = DK","Two keys per user","Supports digital signature"],1],
+["Which is faster?",["Symmetric","Asymmetric","Both same","Neither"],0],
+["Which supports digital signature and non-repudiation?",["Symmetric","Asymmetric","Both","Neither"],1],
+["Which key must be kept secret?",["Public key","Private key","Both","Neither"],1],
+["In asymmetric cryptography the sender encrypts with:",["Sender's private key","Receiver's public key","Sender's public key","Receiver's private key"],1],
+["Which is an asymmetric algorithm?",["DES","AES","RSA","None"],2],
+["Which protocol needs no key exchange?",["Three Pass Protocol","RSA","AES","DES"],0],
+["Key distribution is difficult in:",["Asymmetric cryptography","Symmetric cryptography","Both","Neither"],1],
+["Digital signature was first proposed by:",["Rivest","Whitfield Diffie","Shamir","Adleman"],1],
+["Digital signature was proposed in:",["1956","1966","1976","1986"],2],
+["A digital signature is created by encrypting the message digest with the:",["Receiver's public key","Sender's private key","Sender's public key","Receiver's private key"],1],
+["The receiver decrypts the digital signature using the:",["Sender's public key","Sender's private key","Receiver's private key","Receiver's public key"],0],
+["If the two digests are NOT equal, the message is:",["Accepted","Rejected","Encrypted","Signed again"],1],
+["How many services does a digital signature provide?",["2","3","4","5"],1],
+["Which is NOT a digital signature service?",["Authentication","Integrity","Non-repudiation","Confidentiality"],3],
+["Unlike a traditional signature, a digital signature is:",["Part of the document","Separate from the document","Used for many documents","Handwritten"],1],
+["A digital signature is used to sign:",["Many documents","Only one document","No document","Only text"],1],
+["Which of these can a digital signature NOT provide?",["Confidential communication","Sender authentication","Integrity","Non-repudiation"],0]
+];
+document.getElementById('count').textContent=mcqs.length;
+const mb=document.getElementById('mcqbox');let done=0,right=0;
+function render(){
+ mb.innerHTML='';done=0;right=0;upd();
+ mcqs.forEach((m,qi)=>{
+  const d=document.createElement('div');d.className='mcq';
+  let h='<div class="t">'+(qi+1)+'. '+m[0]+'</div>';
+  m[1].forEach((o,oi)=>{h+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+') '+o+'</button>';});
+  h+='<div class="ans">Answer: '+String.fromCharCode(65+m[2])+') '+m[1][m[2]]+'</div>';
+  d.innerHTML=h;mb.appendChild(d);
+ });
+ mb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const p=b.parentElement;if(p.dataset.d)return;p.dataset.d=1;
+  const q=+b.dataset.q,o=+b.dataset.o,c=mcqs[q][2];done++;
+  if(o===c){b.classList.add('ok');right++;}else{b.classList.add('bad');p.querySelectorAll('.opt')[c].classList.add('ok');}
+  upd();
+ });
+}
+function upd(){document.getElementById('score').textContent='Score: '+right+' / '+done+' attempted';}
+function resetQuiz(){document.getElementById('mcq').classList.remove('showall');render();}
+render();
+</script>
+</body>
+</html>
